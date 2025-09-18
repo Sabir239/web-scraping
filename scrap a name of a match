@@ -1,0 +1,18 @@
+from gettext import textdomain
+
+import requests
+from bs4 import BeautifulSoup
+import csv
+
+date = input('enter the date: in this mm/dd/yyyy:')
+page=requests.get(f'https://www.yallakora.com/match-center?date={date}')
+
+def main(page):
+    source = page.content
+    soup = BeautifulSoup(source,'lxml')
+    champion = soup.find_all('div',{'class':"matchCard"})
+    def matc_info(champion):
+        champ_info = champion.contents[1].find('h2').text.strip()
+        print(champ_info)
+    matc_info(champion[0])
+main(page)
